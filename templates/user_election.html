@@ -1,0 +1,43 @@
+{% extends "navbar.html" %}
+
+{% block body %}
+<div class="container-fluid">
+
+                  
+                    <!-- Content Row -->
+               
+
+                    <!-- Content Row -->
+<div class="row">
+  <div class="col-xl-12 col-lg-12">
+    <div class="card shadow mb-4">
+      
+      <!-- Card Header -->
+      <div class="card-header py-3 d-flex flex-column align-items-start justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Parties</h6>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body">
+        <div class="row">
+          {% for party in parties %}
+          <div class="col-md-4 mb-4 text-center">
+                <a href="/parties/{{party.id}}">
+              <div class="party-card">
+                <img height="200" width="200" class="img-fluid rounded shadow-sm mb-2" 
+                     src="{{ party.pphoto }}" alt="Image {{ forloop.counter }}" />
+                <h5 class="party-title font-weight-bold">
+                  {{ party.pname }} ({{ party.short_form }})
+                </h5>
+              </div>
+            </a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    {% endblock body %}

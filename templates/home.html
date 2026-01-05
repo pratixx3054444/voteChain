@@ -1,0 +1,40 @@
+{% extends "navbar.html" %}
+
+{% block body %}
+<div class="container-fluid">
+
+                  
+                    <!-- Content Row -->
+               
+
+                    <!-- Content Row -->
+<div class="row">
+                        <div class="col-xl-6 col-lg-6">
+        <div class="card shadow mb-4">
+            <!-- Card Header - Dropdown -->
+            <div class="card-header py-3 d-flex flex-column align-items-start justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Announcement</h6>
+                
+            </div>
+            <div class="card-body">
+    {% for sub in announcement %}
+      <div class="announcement-item mb-3 p-3 border rounded shadow-sm">
+        <h5 class="text-dark mb-2">{{ sub.title }}</h5>
+        <p class="text-muted">{{ sub.description }}</p>
+        <small class="text-secondary">Posted on: {{ sub.created_at }}</small>
+      </div>
+    {% empty %}
+      <p class="text-muted">No announcements available.</p>
+    {% endfor %}
+  </div>
+
+            
+        </div>
+    </div>
+</div>
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+   
+    {% endblock body %}

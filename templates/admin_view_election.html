@@ -1,0 +1,67 @@
+{%extends "admin_navbar.html"%}
+
+{% block admin_body %}
+    <div class="container-fluid">
+
+                    <!-- Content Row -->
+<div class="row">
+  <div class="col-xl-10 col-lg-10">
+    <div class="card shadow mb-4">
+      <!-- Card Header -->
+      <div class="card-header py-3 d-flex flex-column align-items-start justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Election</h6>
+      </div>
+
+      <div class="card-body">
+       <table class="table table-bordered table-hover align-middle text-center">
+  <thead class="table-primary">
+    <tr>
+      <th scope="col">Party Logo</th>
+      <th scope="col">Party Name</th>
+      <th scope="col">State</th>
+      <th scope="col">Start Date & Time</th>
+      <th scope="col">End Date & Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for election in elections %}
+    <tr>
+      <td>
+        <img height="100" width="100" 
+             class="img-fluid rounded shadow-sm" 
+             src="{{ election.pid.pphoto }}" 
+             alt="Image {{ forloop.counter }}">
+      </td>
+      <td class="fw-bold">
+        {{ election.pid.pname }} ({{ election.pid.short_form }})
+      </td>
+      <td>
+        {{election.sid.sname}}
+      </td>
+      
+      <td>
+        {{election.start_date}}
+      </td>
+      <td>
+        {{election.end_date}}
+      </td>
+
+    </tr>
+
+    {% endfor %}
+  </tbody>
+</table>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+django-admin startproject evoting
+
+python manage.py startapp evotingclient
+
+To change port:
+    python manage.py 0.0.0.0:5000
+
+
+To run app:
+    python manage.py runserver
+    python manage.py shell
+
+
+To create table:
+    craete classes in models.py
+    register them into admin.py & into settings.py add evotingclient.apps.EvotingclientConfig in INSTALLED_APP
+    python manage.py makemigrations
+    python manage.py migrate (if sometimes it will not work - python manage.py flush)
+
+For admin auth:
+    python manage.py createsuperuser
+
+Model related:
+	python create files of every migrations in migrations folder.
+	If do changes in models python compare current state with DB state if changes found than it will create files for that.
+
+Reset Models:
+	rm -Force app_name/migrations/0*
+	python manage.py migrate evotingclient zero
+	rm db.sqlite3
+	python manage.py migrate
+
+
+CRUD operations:
+	Create-
+		student=Student(name="karan",age=20)
+		student.save()
+	Select-
+		student=Student.objects.all()
+		stdent=Student.objects.filter(id=20)
+	Update-
+		student=Student.objects.get(id=1).update(name="Pratik",age=21)
+		student.name="Pratik"
+		student.age=21
+		student.save()
+	Delete-
+		Student.objects.get(id=1).delete()
+
+
+
+	

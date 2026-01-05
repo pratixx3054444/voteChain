@@ -1,0 +1,112 @@
+{%extends "navbar.html"%}
+{%load static %}
+
+{% block body%}
+    
+<div class="container-fluid">
+
+                  
+                    <!-- Content Row -->
+                    
+                    <!-- Content Row -->
+<div class="row">
+    <div class="col-xl-12 col-lg-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-column align-items-start justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Election</h6>
+            </div>
+
+            <div class="card-body">
+
+                <!-- Table Area -->
+                <div class="table-responsive">
+                     {% if already_voted%}
+                        <h5 style="color:black">Vote submitted!</h5>
+                    {%else%}
+               Voting Ends in: <h6 style="color:red" id="countdown">{{ duration }}</h6>
+
+<script>
+    // Get the raw duration string from Django
+    let durationStr = "{{ duration }}";  // e.g. "8:46:05.102832" or "None"
+
+    // If durationStr is "None" or empty, hide the timer and stop here
+    if (!durationStr || durationStr === "None") {
+        const timerEl = document.getElementById("countdown");
+        if (timerEl) {
+            timerEl.style.display = "none";  // Hide the timer element
+        }
+    } else {
+        // Extract hours, minutes, seconds
+        let parts = durationStr.split(":");
+        let hours = parseInt(parts[0]) || 0;
+        let minutes = parseInt(parts[1]) || 0;
+        let seconds = parseInt(parts[2]) || 0; // microseconds ignored
+
+        // Convert everything to total seconds
+        let remaining = hours * 3600 + minutes * 60 + seconds;
+
+        function updateCountdown() {
+            if (remaining <= 0) {
+                document.getElementById("countdown").innerText = "Expired";
+                clearInterval(timer);
+                return;
+            }
+
+            let h = Math.floor(remaining / 3600);
+            let m = Math.floor((remaining % 3600) / 60);
+            let s = remaining % 60;
+
+            document.getElementById("countdown").innerText =
+                `${h}h ${m}m ${s}s`;
+
+            remaining--;
+        }
+
+        updateCountdown();
+        let timer = setInterval(updateCountdown, 1000);
+    }
+</script>
+
+
+                    <br/>
+                   
+
+                    <form method="post">
+                        {%csrf_token%}
+                    <table class="table table-bordered table-hover align-middle text-center">
+  <thead class="table-primary">
+    <tr>
+      <th scope="col">Party Logo</th>
+      <th scope="col">Party Name</th>
+      <th scope="col">Vote</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for election in elections %}
+    <tr>
+      <td>
+        <img height="100" width="100" 
+             class="img-fluid rounded shadow-sm" 
+             src="{{ election.pid.pphoto }}" 
+             alt="Image {{ forloop.counter }}">
+      
+        <td scope="col"><b>{{election.pid.pname}} ({{election.pid.short_form}})</td>
+        <td> <input type="radio" name="vote" value="{{election.id}}"/>
+    </tr>
+    {% endfor %}
+</tbody>
+</table>
+<button type="submit" name="submit" class="btn btn-primary">Vote</button>
+</form>
+{%endif%}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+{%endblock%}

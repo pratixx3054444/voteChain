@@ -1,0 +1,5 @@
+static/
+venv/
+Block.py
+crypto.py
+test.py

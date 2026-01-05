@@ -1,0 +1,71 @@
+{%extends "admin_navbar.html"%}
+
+{% block admin_body %}
+    <div class="container-fluid">
+
+                    <!-- Content Row -->
+<div class="row">
+  <div class="col-xl-8 col-lg-8">
+    <div class="card shadow mb-4">
+      <!-- Card Header -->
+      <div class="card-header py-3 d-flex flex-column align-items-start justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Candidate</h6>
+      </div>
+
+      <div class="card-body">
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label">Candidate Name</label>
+            <input type="text" class="form-control" name="cname">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" class="form-control" name="cphoto">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Candidate Description</label>
+            <textarea class="form-control" name="description" rows="3"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Party to belong</label>
+            <select class="form-control" name="party">
+                {% for party in parties %}
+                    <option value="{{party.id}}">{{party.pname}} ({{party.short_form}})</option>
+                {%endfor%}
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="row m-2">
+        {% for candidate in candidates%}
+        <div class="card" style="width: 18rem;">
+   <img class="card-img-top" src="{{candidate.cphoto}}" alt="Image {{ forloop.counter }}"/>
+  <div class="card-body">
+    <h5 class="card-title" style="color:black">{{ candidate.cname }} ({{ candidate.pid.short_form }})</h5>
+    <p class="card-text" style="color:black">{{ candidate.description|slice:"0:20" }}...</p>
+    <a href="#" class="btn btn-primary">Read More</a>
+  </div>
+  {% comment %} <div class="col-md-4 mb-4">
+    <img height="200" width="200" src="{{candidate.cphoto}}" alt="Image {{ forloop.counter }}"/>
+    <p>{{ candidate.cname }}({{ candidate.pid.pname }})</p>
+    </div> {% endcomment %}
+    {% endfor %}
+  </div>
+</div>
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+
+{% endblock %}

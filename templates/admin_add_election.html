@@ -1,0 +1,81 @@
+{%extends "admin_navbar.html"%}
+
+{% block admin_body %}
+    <div class="container-fluid">
+
+                    <!-- Content Row -->
+<div class="row">
+  <div class="col-xl-10 col-lg-10">
+    <div class="card shadow mb-4">
+      <!-- Card Header -->
+      <div class="card-header py-3 d-flex flex-column align-items-start justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">Election</h6>
+      </div>
+
+      <div class="card-body">
+        <form method="POST">
+          {% csrf_token %}
+
+        <table class="table table-bordered table-hover align-middle text-center">
+  <thead class="table-primary">
+    <tr>
+      <th scope="col">Party Logo</th>
+      <th scope="col">Party Name</th>
+      <th scope="col">Select</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for party in parties %}
+    <tr>
+      <td>
+        <img height="100" width="100" 
+             class="img-fluid rounded shadow-sm" 
+             src="{{ party.pphoto }}" 
+             alt="Image {{ forloop.counter }}">
+      </td>
+      <td class="fw-bold">
+        {{ party.pname }} ({{ party.short_form }})
+      </td>
+      <td>
+        <input type="checkbox" name="pid" value="{{ party.id }}">
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+          <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">State</label>
+                    <select name="state" class="form-control">
+                      {% for state in states %}
+                        <option value={{state.id}}>{{state.sname}}</option>
+                      {%endfor%}
+                    </select>
+                  </div>
+
+          <div class="mb-3">
+            <label class="form-label">Start Date & Time</label>
+            <input type="datetime-local" class="form-control" name="sdate">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">End Date & Time</label>
+            <input type="datetime-local" class="form-control" name="edate">
+          </div>
+
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+
+{% endblock %}
